@@ -1,0 +1,3113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alianza Plateada – Tu experiencia vale oro</title>
+  <meta name="description"
+    content="Plataforma donde adultos mayores ofrecen su sabiduría y jóvenes emprendedores la encuentran." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --bg: #FFF8F0;
+      --accent: #E87722;
+      --accent-dark: #c45f0a;
+      --text: #3B2A1A;
+      --text-light: #7a5c3e;
+      --white: #FFFFFF;
+      --card-bg: #FFFFFF;
+      --success: #2e7d32;
+      --danger: #c62828;
+      --border: #e8d5be;
+      --shadow: 0 4px 18px rgba(59, 42, 26, 0.10);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-size: 18px;
+      --btn-h: 54px;
+      --max-w: 800px;
+    }
+
+    /* ===== RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-size: var(--font-size);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 100px;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1 {
+      font-size: 2.4em;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    h2 {
+      font-size: 1.7em;
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: 1.2em;
+      font-weight: 700;
+    }
+
+    p {
+      margin-bottom: 0.5em;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      background: var(--white);
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(232, 119, 34, 0.12);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-size: 1.3em;
+      font-weight: 900;
+      color: var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links button {
+      background: transparent;
+      border: 2px solid var(--border);
+      color: var(--text);
+      border-radius: 50px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.88em;
+      font-weight: 700;
+      transition: all .2s;
+      min-height: 42px;
+    }
+
+    .nav-links button:hover,
+    .nav-links button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--btn-h);
+      padding: 12px 28px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1em;
+      transition: all .2s;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(232, 119, 34, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--accent);
+      border: 3px solid var(--accent);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #1b5e20;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #b71c1c;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-lg {
+      font-size: 1.1em;
+      min-height: 60px;
+      padding: 14px 36px;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      border: 1px solid var(--border);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(59, 42, 26, 0.14);
+    }
+
+    /* ===== AVATAR ===== */
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6em;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .avatar-lg {
+      width: 110px;
+      height: 110px;
+      font-size: 2.4em;
+      margin: 0 auto 12px;
+    }
+
+    /* ===== BADGE ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff3e0;
+      color: var(--accent-dark);
+      border: 1.5px solid #f9c07a;
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 0.78em;
+      font-weight: 700;
+    }
+
+    .badge-green {
+      background: #e8f5e9;
+      color: var(--success);
+      border-color: #a5d6a7;
+    }
+
+    /* ===== STARS ===== */
+    .stars {
+      color: #f5a623;
+      font-size: 1.1em;
+      letter-spacing: 2px;
+    }
+
+    /* ===== INPUTS ===== */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: 'Nunito', sans-serif;
+      font-size: 1em;
+      background: var(--white);
+      color: var(--text);
+      transition: border-color .2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232, 119, 34, 0.18);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 42, 26, 0.55);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(59, 42, 26, 0.3);
+    }
+
+    .modal-box h2 {
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .modal-close {
+      float: right;
+      background: none;
+      border: none;
+      font-size: 1.5em;
+      cursor: pointer;
+      color: var(--text-light);
+      margin-top: -8px;
+    }
+
+    /* ===== SEARCH BAR ===== */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 16px 20px 16px 52px;
+      border: 2.5px solid var(--border);
+      border-radius: 50px;
+      font-size: 1em;
+      font-family: 'Nunito', sans-serif;
+      background: var(--white);
+      color: var(--text);
+    }
+
+    .search-wrap input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.3em;
+      pointer-events: none;
+    }
+
+    /* ===== CAT FILTERS ===== */
+    .cat-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .cat-btn {
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9em;
+      cursor: pointer;
+      min-height: 46px;
+      transition: all .2s;
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ===== EXPERT GRID ===== */
+    .expert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .expert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .expert-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .expert-card-top {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .expert-card-info {
+      flex: 1;
+    }
+
+    .expert-card-info h3 {
+      margin-bottom: 2px;
+      font-size: 1.05em;
+    }
+
+    .expert-card-info .cat-label {
+      font-size: 0.82em;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .expert-card-info .city {
+      font-size: 0.85em;
+      color: var(--text-light);
+    }
+
+    .expert-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ===== HOME PAGE ===== */
+    .hero {
+      text-align: center;
+      padding: 52px 16px 40px;
+      background: linear-gradient(160deg, #fff3e0 0%, var(--bg) 60%);
+    }
+
+    .hero .tagline {
+      font-size: 1.15em;
+      color: var(--text-light);
+      margin: 10px 0 32px;
+      font-weight: 600;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    .how-it-works {
+      padding: 32px 0 24px;
+    }
+
+    .how-it-works h2 {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 18px;
+      text-align: center;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 2px 10px rgba(59, 42, 26, 0.07);
+    }
+
+    .step-icon {
+      font-size: 2.4em;
+      margin-bottom: 10px;
+    }
+
+    .step-card h3 {
+      font-size: 1em;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.88em;
+      color: var(--text-light);
+    }
+
+    /* ===== PROFILE PAGE ===== */
+    .profile-header {
+      text-align: center;
+      padding: 32px 16px 24px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    .profile-section {
+      margin-bottom: 28px;
+    }
+
+    .profile-section h3 {
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-size: 1.15em;
+    }
+
+    .achievement-list {
+      list-style: none;
+    }
+
+    .achievement-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95em;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .achievement-list li::before {
+      content: "🏆";
+      flex-shrink: 0;
+    }
+
+    .service-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff3e0;
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      border: 1px solid #f9c07a;
+    }
+
+    .price-tag {
+      font-size: 1.2em;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ===== BOOKINGS PAGE ===== */
+    .booking-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .booking-info h3 {
+      margin-bottom: 4px;
+    }
+
+    .booking-info p {
+      font-size: 0.9em;
+      color: var(--text-light);
+    }
+
+    /* ===== SUCCESS SCREEN ===== */
+    .success-screen {
+      text-align: center;
+      padding: 52px 24px;
+    }
+
+    .success-screen .icon {
+      font-size: 4em;
+      margin-bottom: 16px;
+    }
+
+    .success-screen h2 {
+      color: var(--success);
+      margin-bottom: 12px;
+    }
+
+    .success-screen p {
+      color: var(--text-light);
+      font-size: 1em;
+      margin-bottom: 28px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-light);
+      font-size: 0.9em;
+      border-top: 2px solid var(--border);
+      margin-top: 48px;
+    }
+
+    /* ===== FLOATING BUTTONS ===== */
+    .float-listen {
+      position: fixed;
+      bottom: 24px;
+      left: 16px;
+      z-index: 200;
+    }
+
+    .float-listen button {
+      background: rgba(255, 248, 240, 0.94);
+      border: 2.5px solid var(--accent);
+      border-radius: 50px;
+      padding: 12px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1em;
+      color: var(--accent-dark);
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(232, 119, 34, 0.25);
+      min-height: 52px;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .float-listen button:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .float-font {
+      position: fixed;
+      bottom: 24px;
+      right: 16px;
+      z-index: 200;
+      display: flex;
+      gap: 6px;
+    }
+
+    .float-font button {
+      background: rgba(255, 248, 240, 0.94);
+      border: 2.5px solid var(--border);
+      border-radius: 50px;
+      padding: 10px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--text);
+      box-shadow: 0 4px 14px rgba(59, 42, 26, 0.12);
+      min-height: 52px;
+      min-width: 52px;
+      transition: all .2s;
+      line-height: 1;
+    }
+
+    .float-font button:hover,
+    .float-font button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      border-top: 2px solid var(--border);
+      margin: 28px 0;
+    }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-light);
+    }
+
+    .empty-state .icon {
+      font-size: 3em;
+      margin-bottom: 12px;
+    }
+
+    /* ===== PAGE TITLE ===== */
+    .page-title {
+      padding: 28px 0 12px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .page-title h2 {
+      color: var(--text);
+    }
+
+    .page-title p {
+      color: var(--text-light);
+      font-size: 0.95em;
+      margin-top: 4px;
+    }
+
+    .btn-success {
+      background: #2e7d32;
+      color: #fff;
+      border-color: #2e7d32;
+    }
+
+    .btn-success:hover {
+      background: #1b5e20;
+      border-color: #1b5e20;
+    }
+
+    .btn-danger {
+      background: #ffebee;
+      color: var(--danger);
+      border-color: #ef9a9a;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    /* ===== ALERT ===== */
+    .alert {
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: #e8f5e9;
+      color: var(--success);
+      border: 1.5px solid #a5d6a7;
+    }
+
+    .alert-error {
+      background: #ffebee;
+      color: var(--danger);
+      border: 1.5px solid #ef9a9a;
+    }
+
+    /* ===== AUTH SCREENS ===== */
+    .auth-landing {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      background: linear-gradient(160deg, #fff3e0 0%, var(--bg) 70%);
+      text-align: center;
+    }
+
+    .auth-landing h1 {
+      margin-bottom: 6px;
+    }
+
+    .auth-landing .tagline {
+      color: var(--text-light);
+      font-size: 1.05em;
+      margin-bottom: 40px;
+      font-weight: 600;
+    }
+
+    .auth-role-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 480px) {
+      .auth-role-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .auth-role-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 20px;
+      border: 3px solid var(--border);
+      cursor: pointer;
+      transition: all .2s;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-role-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(232, 119, 34, 0.2);
+    }
+
+    .auth-role-card.expert-card-auth {
+      border-top: 6px solid #E87722;
+    }
+
+    .auth-role-card.client-card-auth {
+      border-top: 6px solid #2e7d32;
+    }
+
+    .auth-role-card .role-icon {
+      font-size: 3em;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .auth-role-card h3 {
+      font-size: 1.1em;
+      margin-bottom: 6px;
+    }
+
+    .auth-role-card p {
+      font-size: 0.83em;
+      color: var(--text-light);
+      margin: 0;
+    }
+
+    /* Auth form box */
+    .auth-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      max-width: 460px;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: 0 8px 32px rgba(59, 42, 26, 0.13);
+      border: 1px solid var(--border);
+    }
+
+    .auth-box h2 {
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .auth-box .auth-sub {
+      color: var(--text-light);
+      font-size: 0.92em;
+      margin-bottom: 24px;
+    }
+
+    .auth-page {
+      padding: 40px 16px;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* PIN numpad */
+    .pin-display {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .pin-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: transparent;
+      transition: background .15s;
+    }
+
+    .pin-dot.filled {
+      background: var(--accent);
+    }
+
+    .pin-numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pin-key {
+      background: var(--white);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 8px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.3em;
+      font-weight: 800;
+      color: var(--text);
+      min-height: 64px;
+      transition: all .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-key:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .pin-key.del {
+      background: #fff3e0;
+      color: var(--accent-dark);
+      border-color: #f9c07a;
+      font-size: 1.1em;
+    }
+
+    .pin-key.del:hover {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .pin-key.empty {
+      visibility: hidden;
+    }
+
+    /* ===== SERVICE CARDS ===== */
+    .service-card {
+      background: #fff8f0;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .service-card-info {
+      flex: 1;
+    }
+
+    .service-card-info h4 {
+      font-size: 1em;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .service-card-info p {
+      font-size: 0.85em;
+      color: var(--text-light);
+      margin: 0;
+    }
+
+    .service-card-price {
+      font-size: 1.2em;
+      font-weight: 900;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .service-card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===== MY PROFILE (Expert) ===== */
+    .my-profile-header {
+      background: linear-gradient(135deg, #fff3e0, var(--bg));
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .my-profile-header h2 {
+      margin-bottom: 6px;
+    }
+
+    .services-section h3 {
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ===== PAYMENT MODAL ===== */
+    .payment-card-input {
+      font-size: 1.2em;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .payment-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .processing-overlay {
+      text-align: center;
+      padding: 32px 16px;
+    }
+
+    .processing-overlay .spinner {
+      font-size: 3em;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ===== CHAT ===== */
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      height: 520px;
+    }
+
+    @media (max-width: 600px) {
+      .chat-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+
+    .chat-sidebar {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow-y: auto;
+      background: var(--white);
+    }
+
+    .chat-thread-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .chat-thread-item:hover,
+    .chat-thread-item.active {
+      background: #fff3e0;
+    }
+
+    .chat-thread-item h4 {
+      font-size: 0.95em;
+      margin-bottom: 2px;
+    }
+
+    .chat-thread-item p {
+      font-size: 0.8em;
+      color: var(--text-light);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-main {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 300px;
+    }
+
+    .bubble {
+      max-width: 75%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 0.92em;
+      line-height: 1.45;
+    }
+
+    .bubble-mine {
+      background: var(--accent);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .bubble-theirs {
+      background: #f0f0f0;
+      color: var(--text);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .bubble-time {
+      font-size: 0.72em;
+      opacity: 0.7;
+      margin-top: 3px;
+    }
+
+    .chat-input-row {
+      padding: 12px 16px;
+      border-top: 1.5px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1em;
+    }
+
+    .chat-input-row input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .chat-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      color: var(--text-light);
+      font-size: 0.95em;
+      text-align: center;
+      padding: 32px;
+    }
+
+    .chat-header {
+      padding: 14px 18px;
+      border-bottom: 1.5px solid var(--border);
+      background: #fff8f0;
+    }
+
+    .chat-header h4 {
+      margin: 0;
+      font-size: 1em;
+    }
+
+    .chat-header p {
+      margin: 0;
+      font-size: 0.82em;
+      color: var(--text-light);
+    }
+
+    /* ===== MY SESSIONS (Expert bookings received) ===== */
+    .session-card {
+      margin-bottom: 14px;
+    }
+
+    .session-card-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .session-info h3 {
+      margin-bottom: 4px;
+    }
+
+    .session-info p {
+      font-size: 0.88em;
+      color: var(--text-light);
+      margin: 2px 0;
+    }
+
+
+    .pin-key.empty {
+      visibility: hidden;
+    }
+
+    /* Nav user pill */
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85em;
+      font-weight: 700;
+      color: var(--text-light);
+      background: #fff3e0;
+      border-radius: 50px;
+      padding: 6px 14px;
+      border: 1.5px solid var(--border);
+    }
+
+    .nav-user span {
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ===== DEMO USERS ===== */
+    .demo-users {
+      margin-bottom: 20px;
+    }
+
+    .demo-users-label {
+      font-size: 0.8em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-light);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-users-label::before,
+    .demo-users-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .demo-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(90deg, #fff8f0, #ffffff);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all .18s;
+      text-align: left;
+    }
+
+    .demo-card:hover {
+      border-color: var(--accent);
+      background: #fff3e0;
+      transform: translateX(3px);
+    }
+
+    .demo-card-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1em;
+      flex-shrink: 0;
+    }
+
+    .demo-card-info {
+      flex: 1;
+    }
+
+    .demo-card-info strong {
+      display: block;
+      font-size: 0.95em;
+      font-weight: 800;
+    }
+
+    .demo-card-info span {
+      font-size: 0.8em;
+      color: var(--text-light);
+    }
+
+    .demo-card-action {
+      font-size: 0.82em;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav id="main-nav" style="display:none;">
+    <div class="nav-inner">
+      <div class="nav-brand" onclick="showSection('home')" role="button" tabindex="0" aria-label="Ir al inicio">🌟
+        Alianza Plateada</div>
+      <div class="nav-links">
+        <button id="nav-home" onclick="showSection('home')" class="active">Inicio</button>
+        <button id="nav-explore" class="nav-client-only" onclick="showSection('explore')">Explorar</button>
+        <button id="nav-my-profile" class="nav-expert-only" onclick="showSection('my-profile')" style="display:none;">Mi
+          Perfil</button>
+        <button id="nav-my-sessions" class="nav-expert-only" onclick="showSection('my-sessions')"
+          style="display:none;">Mis Sesiones</button>
+        <button id="nav-bookings" class="nav-client-only" onclick="showSection('bookings')">Mis Reservas</button>
+        <button id="nav-chat" class="nav-client-only" onclick="showSection('chat')" style="display:none;">💬
+          Chat</button>
+        <div id="nav-user-info" class="nav-user" style="display:none;">
+          <span id="nav-user-name"></span>
+        </div>
+        <button onclick="logout()" style="background:#ffebee;border-color:#ef9a9a;color:var(--danger);"
+          title="Cerrar sesión">🚪 Salir</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== AUTH LANDING ===== -->
+  <section class="section active" id="section-auth">
+    <div class="auth-landing">
+      <h1>🌟 Alianza Plateada</h1>
+      <p class="tagline">Tu experiencia vale oro — ¡Bienvenido!</p>
+
+      <div class="auth-role-cards">
+        <div class="auth-role-card expert-card-auth" onclick="showSection('login-expert')" role="button" tabindex="0">
+          <span class="role-icon">👴</span>
+          <h3>Soy Experto Senior</h3>
+          <p>Tengo experiencia y quiero compartirla</p>
+        </div>
+        <div class="auth-role-card client-card-auth" onclick="showSection('login-client')" role="button" tabindex="0">
+          <span class="role-icon">🧑‍💼</span>
+          <h3>Soy Emprendedor</h3>
+          <p>Busco un experto que me guíe</p>
+        </div>
+      </div>
+
+      <p style="color:var(--text-light);font-size:0.88em;">Hecho con ❤️ en Perú</p>
+    </div>
+  </section>
+
+  <!-- ===== LOGIN EXPERTO (WhatsApp) ===== -->
+  <section class="section" id="section-login-expert">
+    <div class="auth-page container">
+      <div class="auth-box">
+        <h2>👴 Bienvenido, Experto</h2>
+        <p class="auth-sub">Ingresa con tu nombre y número de WhatsApp.<br><strong>¡Sin contraseñas
+            complicadas!</strong></p>
+
+        <div class="alert alert-error" id="le-error"></div>
+
+        <form onsubmit="loginExpert(event)" novalidate>
+          <div class="form-group">
+            <label for="le-name">Tu nombre completo</label>
+            <input type="text" id="le-name" placeholder="Ej: Rosa Mamani" />
+          </div>
+          <div class="form-group">
+            <label for="le-wa">Tu número de WhatsApp</label>
+            <input type="text" id="le-wa" placeholder="Ej: 51987000001" inputmode="numeric" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">📲 Entrar con WhatsApp</button>
+        </form>
+
+        <hr class="divider" />
+        <div class="demo-users">
+          <p class="demo-users-label">🎭 Demo — entra con un clic</p>
+          <div class="demo-cards">
+            <div class="demo-card" onclick="quickLoginExpert('Rosa Mamani','51987000001')">
+              <div class="demo-card-avatar" style="background:#E87722;">RM</div>
+              <div class="demo-card-info">
+                <strong>Rosa Mamani</strong>
+                <span>Guía del Camino Inca · Cusco</span>
+              </div>
+              <span class="demo-card-action">Entrar →</span>
+            </div>
+            <div class="demo-card" onclick="quickLoginExpert('Don Carlos Quispe','51987000002')">
+              <div class="demo-card-avatar" style="background:#2e7d32;">CQ</div>
+              <div class="demo-card-info">
+                <strong>Don Carlos Quispe</strong>
+                <span>Chef de Cocina Criolla · Lima</span>
+              </div>
+              <span class="demo-card-action">Entrar →</span>
+            </div>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:0.9em;color:var(--text-light);">¿Aún no tienes perfil?</p>
+        <button class="btn btn-secondary btn-full" style="margin-top:10px;" onclick="showSection('register')">📝
+          Registrarme como Experto</button>
+        <button class="btn"
+          style="margin-top:10px;width:100%;background:transparent;color:var(--text-light);border:none;font-size:0.9em;"
+          onclick="showSection('auth')">← Volver</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOGIN CLIENTE (PIN) ===== -->
+  <section class="section" id="section-login-client">
+    <div class="auth-page container">
+      <div class="auth-box">
+        <h2>🧑‍💼 Ingresa tu PIN</h2>
+        <p class="auth-sub">Escribe tu correo y luego ingresa tu PIN de 4 dígitos con el teclado.</p>
+
+        <div class="alert alert-error" id="lc-error"></div>
+
+        <div class="form-group">
+          <label for="lc-email">Correo electrónico</label>
+          <input type="email" id="lc-email" placeholder="Ej: juan@correo.com" />
+        </div>
+
+        <div class="pin-display" id="lc-pin-display">
+          <div class="pin-dot" id="lc-d0"></div>
+          <div class="pin-dot" id="lc-d1"></div>
+          <div class="pin-dot" id="lc-d2"></div>
+          <div class="pin-dot" id="lc-d3"></div>
+        </div>
+
+        <div class="pin-numpad">
+          <button class="pin-key" onclick="pinPress('lc',7)">7</button>
+          <button class="pin-key" onclick="pinPress('lc',8)">8</button>
+          <button class="pin-key" onclick="pinPress('lc',9)">9</button>
+          <button class="pin-key" onclick="pinPress('lc',4)">4</button>
+          <button class="pin-key" onclick="pinPress('lc',5)">5</button>
+          <button class="pin-key" onclick="pinPress('lc',6)">6</button>
+          <button class="pin-key" onclick="pinPress('lc',1)">1</button>
+          <button class="pin-key" onclick="pinPress('lc',2)">2</button>
+          <button class="pin-key" onclick="pinPress('lc',3)">3</button>
+          <button class="pin-key del" onclick="pinDel('lc')">⌫ Borrar</button>
+          <button class="pin-key" onclick="pinPress('lc',0)">0</button>
+          <button class="pin-key"
+            style="background:var(--success);color:#fff;border-color:var(--success);font-size:0.9em;"
+            onclick="loginClient()">✅ Entrar</button>
+        </div>
+
+        <hr class="divider" />
+        <hr class="divider" />
+        <div class="demo-users">
+          <p class="demo-users-label">🎭 Demo — entra con un clic</p>
+          <div class="demo-cards">
+            <div class="demo-card" onclick="quickLoginClient('juan@demo.com','1234')">
+              <div class="demo-card-avatar" style="background:#1565c0;">JP</div>
+              <div class="demo-card-info">
+                <strong>Juan Pérez</strong>
+                <span>Emprendedor · Lima</span>
+              </div>
+              <span class="demo-card-action">Entrar →</span>
+            </div>
+            <div class="demo-card" onclick="quickLoginClient('maria@demo.com','5678')">
+              <div class="demo-card-avatar" style="background:#6a1b9a;">MG</div>
+              <div class="demo-card-info">
+                <strong>María García</strong>
+                <span>Emprendedora · Arequipa</span>
+              </div>
+              <span class="demo-card-action">Entrar →</span>
+            </div>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:0.9em;color:var(--text-light);">¿Primera vez aquí?</p>
+        <button class="btn btn-secondary btn-full" style="margin-top:10px;" onclick="showSection('register-client')">✨
+          Crear mi cuenta</button>
+        <button class="btn"
+          style="margin-top:10px;width:100%;background:transparent;color:var(--text-light);border:none;font-size:0.9em;"
+          onclick="showSection('auth')">← Volver</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REGISTRO CLIENTE ===== -->
+  <section class="section" id="section-register-client">
+    <div class="auth-page container">
+      <div class="auth-box">
+        <h2>✨ Crea tu cuenta</h2>
+        <p class="auth-sub">Elige un PIN de 4 dígitos. ¡Lo usarás como tu contraseña!</p>
+
+        <div class="alert alert-error" id="rc-error"></div>
+
+        <div class="form-group">
+          <label for="rc-name">Tu nombre completo</label>
+          <input type="text" id="rc-name" placeholder="Ej: Juan Pérez" />
+        </div>
+        <div class="form-group">
+          <label for="rc-email">Correo electrónico</label>
+          <input type="email" id="rc-email" placeholder="Ej: juan@correo.com" />
+        </div>
+
+        <label style="font-weight:700;display:block;margin-bottom:10px;">Elige tu PIN de 4 dígitos 🔐</label>
+        <div class="pin-display" id="rc-pin-display">
+          <div class="pin-dot" id="rc-d0"></div>
+          <div class="pin-dot" id="rc-d1"></div>
+          <div class="pin-dot" id="rc-d2"></div>
+          <div class="pin-dot" id="rc-d3"></div>
+        </div>
+
+        <div class="pin-numpad">
+          <button class="pin-key" onclick="pinPress('rc',7)">7</button>
+          <button class="pin-key" onclick="pinPress('rc',8)">8</button>
+          <button class="pin-key" onclick="pinPress('rc',9)">9</button>
+          <button class="pin-key" onclick="pinPress('rc',4)">4</button>
+          <button class="pin-key" onclick="pinPress('rc',5)">5</button>
+          <button class="pin-key" onclick="pinPress('rc',6)">6</button>
+          <button class="pin-key" onclick="pinPress('rc',1)">1</button>
+          <button class="pin-key" onclick="pinPress('rc',2)">2</button>
+          <button class="pin-key" onclick="pinPress('rc',3)">3</button>
+          <button class="pin-key del" onclick="pinDel('rc')">⌫ Borrar</button>
+          <button class="pin-key" onclick="pinPress('rc',0)">0</button>
+          <button class="pin-key"
+            style="background:var(--accent);color:#fff;border-color:var(--accent);font-size:0.9em;"
+            onclick="registerClient()">🚀 Crear</button>
+        </div>
+
+        <button class="btn"
+          style="margin-top:10px;width:100%;background:transparent;color:var(--text-light);border:none;font-size:0.9em;"
+          onclick="showSection('login-client')">← Ya tengo cuenta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOME ===== -->
+  <section class="section" id="section-home">
+    <div class="hero">
+      <div class="container">
+        <h1>🌟 Alianza Plateada</h1>
+        <p class="tagline">Tu experiencia vale oro</p>
+        <p style="color:var(--text-light);max-width:540px;margin:0 auto 28px;font-size:0.97em;">
+          Conectamos adultos mayores con sabiduría real con jóvenes emprendedores que necesitan guía.
+        </p>
+        <div class="hero-btns">
+          <button id="home-btn-expert" class="btn btn-primary btn-lg" onclick="showSection('my-profile')">
+            👴 Soy Experto Senior
+          </button>
+          <button id="home-btn-client" class="btn btn-secondary btn-lg" onclick="showSection('explore')">
+            🔍 Busco un Experto
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="how-it-works">
+        <h2>¿Cómo funciona?</h2>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-icon">📝</div>
+            <h3>Publica tu perfil</h3>
+            <p>Regístrate gratis y cuenta tu historia de vida profesional</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">🤝</div>
+            <h3>Te encuentran</h3>
+            <p>Jóvenes emprendedores buscan tu experiencia y contactan contigo</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">💰</div>
+            <h3>Gana dinero</h3>
+            <p>Comparte tu sabiduría y recibe ingresos por asesorías</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div style="text-align:center;padding:16px 0 8px;">
+        <h2 style="margin-bottom:14px;">Expertos destacados</h2>
+        <p style="color:var(--text-light);margin-bottom:24px;font-size:0.95em;">Algunos de nuestros especialistas
+          disponibles hoy</p>
+        <div id="home-featured" class="expert-grid" style="text-align:left;"></div>
+        <button class="btn btn-secondary" style="margin-top:24px;" onclick="showSection('explore')">Ver todos los
+          expertos →</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>🌟 <strong>Alianza Plateada</strong> — Tu experiencia vale oro</p>
+      <p style="margin-top:6px;">Hecho con ❤️ en Perú</p>
+    </footer>
+  </section>
+
+  <!-- ===== EXPLORE ===== -->
+  <section class="section" id="section-explore">
+    <div class="container" style="padding-top:28px;">
+      <div class="page-title">
+        <h2>🔍 Encuentra un Experto</h2>
+        <p>Busca por nombre, especialidad o ciudad</p>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Buscar experto, especialidad, ciudad..."
+          oninput="filterExperts()" aria-label="Buscar expertos" />
+      </div>
+
+      <div class="cat-filters" id="cat-filters" role="group" aria-label="Filtrar por categoría"></div>
+
+      <div id="expert-grid" class="expert-grid"></div>
+      <div id="no-results" class="empty-state" style="display:none;">
+        <div class="icon">🔍</div>
+        <p>No se encontraron expertos con esos criterios.<br>Intenta con otra búsqueda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROFILE ===== -->
+  <section class="section" id="section-profile">
+    <div class="container" style="padding-top:24px;">
+      <button class="btn btn-secondary" style="margin-bottom:20px;min-height:44px;padding:10px 20px;font-size:0.9em;"
+        onclick="showSection('explore')">← Volver a Explorar</button>
+      <div id="profile-content"></div>
+    </div>
+  </section>
+
+  <!-- ===== REGISTER ===== -->
+  <section class="section" id="section-register">
+    <div class="container" style="padding-top:28px;">
+
+      <div id="register-form-wrap">
+        <div class="page-title">
+          <h2>👴 Publica tu Perfil de Experto</h2>
+          <p>Comparte tu sabiduría con el mundo. Es gratis y tarda solo 2 minutos.</p>
+        </div>
+
+        <div class="alert alert-error" id="register-error"></div>
+
+        <form id="register-form" onsubmit="submitRegister(event)" novalidate>
+          <div class="form-group">
+            <label for="r-name">Tu nombre completo *</label>
+            <input type="text" id="r-name" placeholder="Ej: Rosa Mamani Quispe" required />
+          </div>
+          <div class="form-group">
+            <label for="r-age">Tu edad *</label>
+            <input type="number" id="r-age" placeholder="Ej: 62" min="40" max="100" required />
+          </div>
+          <div class="form-group">
+            <label for="r-city">Ciudad donde vives *</label>
+            <input type="text" id="r-city" placeholder="Ej: Cusco, Lima, Arequipa..." required />
+          </div>
+          <div class="form-group">
+            <label for="r-specialty">Especialidad *</label>
+            <select id="r-specialty" required>
+              <option value="">-- Selecciona tu especialidad --</option>
+              <option value="Turismo">Turismo</option>
+              <option value="Cocina">Cocina</option>
+              <option value="Legal">Legal</option>
+              <option value="Negocios">Negocios</option>
+              <option value="Manufactura">Manufactura</option>
+              <option value="Artesanía">Artesanía</option>
+              <option value="Software">Software</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="r-exp">Años de experiencia *</label>
+            <input type="number" id="r-exp" placeholder="Ej: 35" min="1" max="70" required />
+          </div>
+          <div class="form-group">
+            <label for="r-story">Cuenta tu historia 📖 *</label>
+            <textarea id="r-story"
+              placeholder="¿Qué has logrado en tu vida profesional? ¿Qué batallas has ganado? Cuéntanos tu historia..."
+              required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="r-services">¿Qué servicios ofreces? *</label>
+            <textarea id="r-services"
+              placeholder="Ej: Asesoría de turismo vivencial, guía de camino inca, diseño de rutas..."
+              required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="r-price">Precio por hora (en soles S/) *</label>
+            <input type="number" id="r-price" placeholder="Ej: 50" min="1" required />
+          </div>
+          <div class="form-group">
+            <label for="r-whatsapp">Número de WhatsApp *</label>
+            <input type="text" id="r-whatsapp" placeholder="Ej: 51987654321 (con código de país)" required />
+          </div>
+          <div class="form-group">
+            <label for="r-photo">URL de tu foto (opcional)</label>
+            <input type="url" id="r-photo" placeholder="https://..." />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">
+            🚀 Publicar mi Perfil
+          </button>
+        </form>
+      </div>
+
+      <div id="register-success" class="success-screen" style="display:none;">
+        <div class="icon">🎉</div>
+        <h2>¡Felicidades!</h2>
+        <p>Tu perfil ya está visible en Alianza Plateada.<br>Los jóvenes emprendedores ya pueden encontrarte.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:340px;margin:0 auto;">
+          <button class="btn btn-primary btn-full" onclick="showSection('explore')">Ver mi perfil en el
+            directorio</button>
+          <button class="btn btn-secondary btn-full" onclick="resetRegister()">Registrar otro experto</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MY PROFILE (Expert) ===== -->
+  <section class="section" id="section-my-profile">
+    <div class="container" style="padding-top:28px;">
+      <div class="my-profile-header">
+        <div id="mp-avatar" style="margin:0 auto 12px;"></div>
+        <h2 id="mp-name"></h2>
+        <div id="mp-meta" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0;"></div>
+        <button class="btn btn-secondary" style="min-height:44px;margin-top:10px;" onclick="openEditProfileModal()">✏️
+          Editar mi información</button>
+      </div>
+
+      <div class="profile-section">
+        <h3>📖 Mi historia</h3>
+        <p id="mp-story" style="color:var(--text-light);font-size:0.95em;line-height:1.75;"></p>
+      </div>
+
+      <div class="services-section">
+        <h3>
+          <span>💼 Mis Servicios</span>
+          <button class="btn btn-primary" style="min-height:44px;padding:10px 20px;font-size:0.9em;"
+            onclick="openAddServiceModal()">➕ Agregar servicio</button>
+        </h3>
+        <div id="my-services-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MY SESSIONS (Expert) ===== -->
+  <section class="section" id="section-my-sessions">
+    <div class="container" style="padding-top:28px;">
+      <div class="page-title">
+        <h2>📋 Mis Sesiones</h2>
+        <p>Clientes que han reservado tus servicios</p>
+      </div>
+      <div id="my-sessions-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== CHAT ===== -->
+  <section class="section" id="section-chat">
+    <div class="container" style="padding-top:28px;">
+      <div class="page-title">
+        <h2>💬 Mensajes</h2>
+        <p>Conversa con los expertos o clientes</p>
+      </div>
+      <div class="chat-layout">
+        <div class="chat-sidebar" id="chat-sidebar"></div>
+        <div class="chat-main" id="chat-main">
+          <div class="chat-empty">Selecciona una conversación para comenzar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BOOKINGS ===== -->
+  <section class="section" id="section-bookings">
+    <div class="container" style="padding-top:28px;">
+      <div class="page-title">
+        <h2>📅 Mis Reservas</h2>
+        <p>Sesiones que has agendado con nuestros expertos</p>
+      </div>
+      <div id="bookings-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== MODAL: PAYMENT ===== -->
+  <div class="modal-overlay" id="payment-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div id="payment-form-wrap">
+        <button class="modal-close" onclick="closePaymentModal()">✕</button>
+        <h2>💳 Pago Seguro</h2>
+        <div id="payment-service-info"
+          style="background:#fff3e0;border-radius:10px;padding:14px 16px;margin-bottom:20px;">
+          <p style="margin:0;font-size:0.9em;color:var(--text-light);">Servicio</p>
+          <p style="margin:0;font-weight:800;" id="pay-service-name"></p>
+          <p style="margin:4px 0 0;font-size:0.9em;">Experto: <span id="pay-expert-name"></span></p>
+          <p style="margin:4px 0 0;font-size:1.3em;font-weight:900;color:var(--accent-dark);">Total: S/ <span
+              id="pay-total"></span></p>
+        </div>
+        <div class="alert alert-error" id="pay-error"></div>
+        <div class="form-group">
+          <label>Número de tarjeta</label>
+          <input type="text" id="pay-card" class="payment-card-input" placeholder="4242 4242 4242 4242" maxlength="19"
+            oninput="formatCard(this)" />
+        </div>
+        <div class="payment-row">
+          <div class="form-group">
+            <label>Vencimiento</label>
+            <input type="text" id="pay-exp" placeholder="MM/AA" maxlength="5" oninput="formatExpiry(this)" />
+          </div>
+          <div class="form-group">
+            <label>CVV</label>
+            <input type="text" id="pay-cvv" placeholder="123" maxlength="3" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nombre en la tarjeta</label>
+          <input type="text" id="pay-name" placeholder="Juan Pérez" />
+        </div>
+        <button class="btn btn-success btn-full btn-lg" onclick="processPayment()">💳 Pagar S/ <span
+            id="pay-btn-total"></span></button>
+      </div>
+      <div id="payment-processing" class="processing-overlay" style="display:none;">
+        <div class="spinner">⚙️</div>
+        <h3>Procesando tu pago...</h3>
+        <p style="color:var(--text-light);">Por favor espera un momento</p>
+      </div>
+      <div id="payment-success" style="display:none;" class="success-screen">
+        <div class="icon">✅</div>
+        <h2 style="color:var(--success);">¡Pago exitoso!</h2>
+        <p>Tu reserva ha sido confirmada. Un chat con el experto está listo.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;max-width:300px;margin:0 auto;">
+          <button class="btn btn-primary btn-full" onclick="goToChat()">💬 Ir al Chat</button>
+          <button class="btn btn-secondary btn-full" onclick="closePaymentModal()">Ver mis Reservas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: ADD SERVICE ===== -->
+  <div class="modal-overlay" id="add-service-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAddServiceModal()">✕</button>
+      <h2>➕ Agregar Servicio</h2>
+      <div class="alert alert-error" id="as-error"></div>
+      <form onsubmit="addService(event)" novalidate>
+        <div class="form-group">
+          <label for="as-name">Nombre del servicio *</label>
+          <input type="text" id="as-name" placeholder="Ej: Clase de cocina criolla" required />
+        </div>
+        <div class="form-group">
+          <label for="as-category">Categoría *</label>
+          <select id="as-category" required>
+            <option value="">-- Categoría --</option>
+            <option>Turismo</option>
+            <option>Cocina</option>
+            <option>Legal</option>
+            <option>Negocios</option>
+            <option>Manufactura</option>
+            <option>Artesanía</option>
+            <option>Software</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="as-desc">Descripción *</label>
+          <textarea id="as-desc" placeholder="¿Qué incluye este servicio?" style="min-height:80px;" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="as-price">Precio S/ *</label>
+          <input type="number" id="as-price" placeholder="Ej: 60" min="1" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">✅ Guardar Servicio</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: EDIT PROFILE ===== -->
+  <div class="modal-overlay" id="edit-profile-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close"
+        onclick="document.getElementById('edit-profile-modal').classList.remove('open')">✕</button>
+      <h2>✏️ Editar mi Perfil</h2>
+      <div class="alert alert-error" id="ep-error"></div>
+      <div class="alert alert-success" id="ep-ok"></div>
+      <form onsubmit="saveEditProfile(event)" novalidate>
+        <div class="form-group"><label>Nombre completo</label><input type="text" id="ep-name" /></div>
+        <div class="form-group"><label>Ciudad</label><input type="text" id="ep-city" /></div>
+        <div class="form-group"><label>Edad</label><input type="number" id="ep-age" min="40" /></div>
+        <div class="form-group"><label>Mi historia</label><textarea id="ep-story" style="min-height:100px;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">💾 Guardar Cambios</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: BOOKING ===== -->
+
+  <div class="modal-overlay" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
+      <h2 id="modal-title">📅 Agendar una Sesión</h2>
+      <p style="color:var(--text-light);margin-bottom:20px;font-size:0.92em;" id="modal-expert-name"></p>
+
+      <div class="alert alert-success" id="modal-success"></div>
+      <div class="alert alert-error" id="modal-error"></div>
+
+      <form id="booking-form" onsubmit="submitBooking(event)" novalidate>
+        <div class="form-group">
+          <label for="b-name">Tu nombre completo *</label>
+          <input type="text" id="b-name" placeholder="Ej: Juan Pérez" required />
+        </div>
+        <div class="form-group">
+          <label for="b-email">Correo electrónico *</label>
+          <input type="email" id="b-email" placeholder="Ej: juan@correo.com" required />
+        </div>
+        <div class="form-group">
+          <label for="b-date">Fecha preferida *</label>
+          <input type="date" id="b-date" required />
+        </div>
+        <div class="form-group">
+          <label for="b-message">Mensaje (opcional)</label>
+          <textarea id="b-message" placeholder="Cuéntale al experto qué necesitas..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-success btn-full btn-lg">✅ Confirmar Reserva</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== FLOATING BUTTONS ===== -->
+  <div class="float-listen">
+    <button onclick="readAloud()" aria-label="Escuchar contenido de esta página">🔊 Escuchar</button>
+  </div>
+
+  <div class="float-font" role="group" aria-label="Tamaño de letra">
+    <button id="font-sm" onclick="setFont('sm')" aria-label="Letra normal" title="Letra Normal">A</button>
+    <button id="font-md" onclick="setFont('md')" aria-label="Letra grande" title="Letra Grande"
+      style="font-size:1.15em;">A</button>
+    <button id="font-lg" onclick="setFont('lg')" aria-label="Letra extra grande" title="Letra Extra Grande"
+      style="font-size:1.35em;">A</button>
+  </div>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ========== DATA SEED ==========
+    const SEED_EXPERTS = [
+      {
+        id: 'e1', name: 'Rosa Mamani', age: 62, city: 'Cusco',
+        specialty: 'Turismo', exp: 35, price: 50, rating: 4.8,
+        whatsapp: '51987000001', photoUrl: '',
+        story: 'Durante 35 años guié a miles de viajeros por el Camino Inca hasta Machu Picchu. Conocí cada piedra, cada historia de nuestros ancestros. Trabajé con National Geographic y recibí el Premio Regional de Turismo Sostenible 2019.',
+        services: 'Guía de Camino Inca, diseño de rutas turísticas personalizadas, asesoría en turismo vivencial y comunitario, capacitación a guías.',
+        reviews: 24, tagline: 'Guía del Camino Inca'
+      },
+      {
+        id: 'e2', name: 'Don Carlos Quispe', age: 67, city: 'Lima',
+        specialty: 'Cocina', exp: 40, price: 40, rating: 4.9,
+        whatsapp: '51987000002', photoUrl: '',
+        story: 'Dirigí la cocina del Restaurant El Bolivar por 20 años, donde serví a presidentes y diplomáticos. Soy guardián de recetas ancestrales de la cocina criolla limeña que aprendí de mis abuelos. Gané el concurso nacional de Ceviche Artesanal tres veces.',
+        services: 'Clases de cocina criolla ancestral, asesoría para restaurantes, recetas secretas, gestión de cocina, menú para MYPES.',
+        reviews: 41, tagline: 'Chef de Cocina Criolla Ancestral'
+      },
+      {
+        id: 'e3', name: 'Ing. Alberto Flores', age: 55, city: 'Lima',
+        specialty: 'Manufactura', exp: 28, price: 80, rating: 4.7,
+        whatsapp: '51987000003', photoUrl: '',
+        story: 'Fui Gerente de Calidad en Gloria S.A. por 18 años, implementando estándares ISO 9001. Supervisé líneas de producción con más de 300 operarios. Reduje el defecto de producto en un 47% en mi primera empresa.',
+        services: 'Control de calidad industrial, implementación ISO 9001, optimización de líneas de producción, auditoría de procesos, capacitación técnica.',
+        reviews: 15, tagline: 'Control de Calidad Industrial'
+      },
+      {
+        id: 'e4', name: 'Dra. Martha Solis', age: 58, city: 'Arequipa',
+        specialty: 'Legal', exp: 30, price: 100, rating: 4.6,
+        whatsapp: '51987000004', photoUrl: '',
+        story: 'Ejercí 30 años como abogada especialista en derecho empresarial y MYPES. Fundé el estudio jurídico Solis & Asociados con 8 abogados. Asesoré a más de 500 pequeñas empresas en Arequipa para formalizarse ante SUNAT.',
+        services: 'Contratos comerciales, formalización de MYPES, asesoría tributaria básica, resolución de conflictos, constitución de empresas.',
+        reviews: 32, tagline: 'Contratos y MYPES'
+      },
+      {
+        id: 'e5', name: 'Don Pedro Huanca', age: 71, city: 'Puno',
+        specialty: 'Artesanía', exp: 50, price: 30, rating: 5.0,
+        whatsapp: '51987000005', photoUrl: '',
+        story: 'Aprendí el arte del tejido andino de mi abuela a los 10 años. Hoy soy reconocido como Maestro Artesano por el Ministerio de Cultura. Mis tejidos han llegado a museos de España, Japón y Estados Unidos. Formé a más de 200 artesanos jóvenes.',
+        services: 'Enseñanza de tejidos andinos tradicionales, diseño de productos artesanales para exportación, certificación de artesano, taller comunitario.',
+        reviews: 58, tagline: 'Tejidos Andinos Tradicionales'
+      },
+      {
+        id: 'e6', name: 'Lic. Carmen Vega', age: 54, city: 'Lima',
+        specialty: 'Negocios', exp: 25, price: 70, rating: 4.5,
+        whatsapp: '51987000006', photoUrl: '',
+        story: 'Fui Directora Comercial en Alicorp por 12 años liderando equipos de 50 vendedores. Logré contratos de exportación a 8 países de Latinoamérica. Construí desde cero la red de distribución B2B de Molitalia en provincias.',
+        services: 'Estrategia de ventas B2B, exportación para PYMES, negociación con grandes corporaciones, armado de equipos comerciales, plan de ventas.',
+        reviews: 19, tagline: 'Ventas B2B y Exportación'
+      }
+    ];
+
+    const CATEGORIES = ['Todos', 'Turismo', 'Cocina', 'Legal', 'Negocios', 'Manufactura', 'Artesanía', 'Software'];
+
+    const AVATAR_COLORS = ['#E87722', '#2e7d32', '#1565c0', '#6a1b9a', '#c62828', '#00695c', '#e65100', '#4527a0'];
+
+    const SEED_CLIENTS = [
+      { id: 'demo-c1', name: 'Juan Pérez', email: 'juan@demo.com', pin: '1234' },
+      { id: 'demo-c2', name: 'María García', email: 'maria@demo.com', pin: '5678' },
+    ];
+
+    // ========== QUICK LOGIN (Demo) ==========
+    function quickLoginExpert(name, wa) {
+      document.getElementById('le-name').value = name;
+      document.getElementById('le-wa').value = wa;
+      // Trigger login directly without form event
+      const experts = getExperts();
+      const match = experts.find(e =>
+        e.whatsapp.replace(/\D/g, '') === wa.replace(/\D/g, '') &&
+        e.name.toLowerCase().includes(name.toLowerCase().split(' ')[0])
+      );
+      if (match) {
+        saveSession({ role: 'expert', userId: match.id, name: match.name });
+        applySessionUI();
+        showSection('home');
+      }
+    }
+
+    function quickLoginClient(email, pin) {
+      const clients = JSON.parse(localStorage.getItem('ap_clients') || '[]');
+      const match = clients.find(c => c.email === email && c.pin === pin);
+      if (match) {
+        saveSession({ role: 'client', userId: match.id, name: match.name });
+        applySessionUI();
+        showSection('home');
+      }
+    }
+
+    // ========== INIT ==========
+    function init() {
+      // Seed experts
+      if (!localStorage.getItem('ap_experts')) {
+        localStorage.setItem('ap_experts', JSON.stringify(SEED_EXPERTS));
+      }
+      // Seed bookings
+      if (!localStorage.getItem('ap_bookings')) {
+        localStorage.setItem('ap_bookings', JSON.stringify([]));
+      }
+      // Seed clients
+      if (!localStorage.getItem('ap_clients')) {
+        localStorage.setItem('ap_clients', JSON.stringify(SEED_CLIENTS));
+      } else {
+        // Ensure demo accounts always exist even if clients list was already seeded
+        const existing = JSON.parse(localStorage.getItem('ap_clients') || '[]');
+        let changed = false;
+        SEED_CLIENTS.forEach(sc => {
+          if (!existing.find(c => c.id === sc.id)) { existing.push(sc); changed = true; }
+        });
+        if (changed) localStorage.setItem('ap_clients', JSON.stringify(existing));
+      }
+      // Seed services
+      if (!localStorage.getItem('ap_services')) {
+        localStorage.setItem('ap_services', JSON.stringify(SEED_SERVICES));
+      }
+      // Seed chats
+      if (!localStorage.getItem('ap_chats')) {
+        localStorage.setItem('ap_chats', JSON.stringify([]));
+      }
+      // Font preference
+      const savedFont = localStorage.getItem('ap_font') || 'sm';
+      setFont(savedFont, false);
+
+      // Set min date for booking
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('b-date').min = today;
+
+      buildCatFilters();
+      renderHomeFeautured();
+      renderExperts();
+
+      // ===== RESTORE SESSION =====
+      const saved = getSession();
+      if (saved) {
+        currentSession = saved;
+        applySessionUI();
+        showSection('home');
+      }
+      // If no session, section-auth is already active by default
+    }
+
+    // ========== SECTION NAVIGATION ==========
+    let currentSection = 'home';
+
+    function showSection(name) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+
+      document.getElementById('section-' + name).classList.add('active');
+      const navBtn = document.getElementById('nav-' + name);
+      if (navBtn) navBtn.classList.add('active');
+
+      currentSection = name;
+
+      if (name === 'bookings') renderBookings();
+      if (name === 'explore') renderExperts();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      stopSpeech();
+    }
+
+    // ========== EXPERTS STORAGE ==========
+    function getExperts() {
+      return JSON.parse(localStorage.getItem('ap_experts') || '[]');
+    }
+    function saveExperts(arr) {
+      localStorage.setItem('ap_experts', JSON.stringify(arr));
+    }
+
+    // ========== AVATAR ==========
+    function getInitials(name) {
+      return name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    }
+    function getAvatarColor(id) {
+      const idx = id ? parseInt(id.replace(/\D/g, ''), 10) % AVATAR_COLORS.length : 0;
+      return AVATAR_COLORS[idx];
+    }
+    function avatarHtml(expert, size) {
+      const cls = size === 'lg' ? 'avatar avatar-lg' : 'avatar';
+      const color = expert.photoUrl ? '' : `background:${getAvatarColor(expert.id)};`;
+      if (expert.photoUrl) {
+        return `<div class="${cls}" style="background:${getAvatarColor(expert.id)};overflow:hidden;">
+      <img src="${expert.photoUrl}" alt="${expert.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.textContent='${getInitials(expert.name)}'" />
+    </div>`;
+      }
+      return `<div class="${cls}" style="${color}">${getInitials(expert.name)}</div>`;
+    }
+
+    // ========== STARS ==========
+    function starsHtml(rating) {
+      const full = Math.floor(rating);
+      const half = rating - full >= 0.5;
+      let s = '';
+      for (let i = 0; i < 5; i++) {
+        if (i < full) s += '★';
+        else if (i === full && half) s += '½';
+        else s += '☆';
+      }
+      return `<span class="stars">${s}</span> <span style="font-size:0.85em;color:var(--text-light);">${rating.toFixed(1)}</span>`;
+    }
+
+    // ========== EXPERT CARD ==========
+    function expertCardHtml(e) {
+      return `
+  <div class="card expert-card" data-id="${e.id}">
+    <div class="expert-card-top">
+      ${avatarHtml(e)}
+      <div class="expert-card-info">
+        <h3>${e.name}</h3>
+        <div class="cat-label">📌 ${e.specialty}</div>
+        <div class="city">📍 ${e.city}</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <span class="badge">🏅 ${e.exp} años de exp.</span>
+      <span class="badge badge-green">S/ ${e.price}/hr</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <div>${starsHtml(e.rating)} <span style="font-size:0.8em;color:var(--text-light);">(${e.reviews} reseñas)</span></div>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="showProfile('${e.id}')">👤 Ver Perfil</button>
+  </div>`;
+    }
+
+    // ========== HOME FEATURED ==========
+    function renderHomeFeautured() {
+      const experts = getExperts().slice(0, 4);
+      document.getElementById('home-featured').innerHTML = experts.map(expertCardHtml).join('');
+    }
+
+    // ========== EXPLORE RENDER ==========
+    let activeCategory = 'Todos';
+
+    function buildCatFilters() {
+      const container = document.getElementById('cat-filters');
+      container.innerHTML = CATEGORIES.map(c =>
+        `<button class="cat-btn${c === activeCategory ? ' active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+    }
+
+    function setCat(cat) {
+      activeCategory = cat;
+      buildCatFilters();
+      filterExperts();
+    }
+
+    function filterExperts() {
+      const query = (document.getElementById('search-input').value || '').toLowerCase();
+      const experts = getExperts();
+
+      const filtered = experts.filter(e => {
+        const matchCat = activeCategory === 'Todos' || e.specialty === activeCategory;
+        const matchSearch = !query ||
+          e.name.toLowerCase().includes(query) ||
+          e.specialty.toLowerCase().includes(query) ||
+          e.city.toLowerCase().includes(query) ||
+          (e.tagline && e.tagline.toLowerCase().includes(query));
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById('expert-grid');
+      const noRes = document.getElementById('no-results');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noRes.style.display = 'block';
+      } else {
+        grid.innerHTML = filtered.map(expertCardHtml).join('');
+        noRes.style.display = 'none';
+      }
+    }
+
+    function renderExperts() {
+      document.getElementById('search-input').value = '';
+      filterExperts();
+    }
+
+    // ========== PROFILE PAGE ==========
+    let currentExpertId = null;
+
+    function showProfile(id) {
+      const experts = getExperts();
+      const e = experts.find(x => x.id === id);
+      if (!e) return;
+      currentExpertId = id;
+
+      const achievements = e.story.split('. ').filter(s => s.trim()).slice(0, 4);
+      const waMsg = encodeURIComponent(`Hola ${e.name}, encontré tu perfil en Alianza Plateada y me gustaría consultar sobre tus servicios de ${e.specialty}. ¿Podemos hablar?`);
+      const waLink = `https://wa.me/${e.whatsapp}?text=${waMsg}`;
+
+      document.getElementById('profile-content').innerHTML = `
+    <div class="profile-header">
+      ${avatarHtml(e, 'lg')}
+      <h1 style="font-size:1.6em;margin-bottom:4px;">${e.name}</h1>
+      <p style="color:var(--text-light);margin-bottom:10px;">${e.tagline || e.specialty}</p>
+      <div class="profile-meta">
+        <span class="badge">🎂 ${e.age} años</span>
+        <span class="badge">📍 ${e.city}</span>
+        <span class="badge">📌 ${e.specialty}</span>
+        <span class="badge badge-green">🏅 ${e.exp} años de exp.</span>
+      </div>
+      <div style="margin-top:10px;">${starsHtml(e.rating)} <span style="font-size:0.9em;color:var(--text-light);">(${e.reviews} reseñas)</span></div>
+    </div>
+
+    <div class="profile-section">
+      <h3>⚔️ Batallas ganadas</h3>
+      <ul class="achievement-list">
+        ${achievements.map(a => `<li>${a.trim()}.</li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="profile-section">
+      <h3>📖 Sobre mí</h3>
+      <p style="font-size:0.95em;color:var(--text-light);line-height:1.75;">${e.story}</p>
+    </div>
+
+    <div class="profile-section">
+      <h3>💼 Servicios disponibles</h3>
+      <div id="public-services-list">${renderPublicServices(e.id, e.whatsapp)}</div>
+    </div>
+
+    <div class="profile-actions">
+      <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-primary btn-full btn-lg">
+        💬 Contactar por WhatsApp
+      </a>
+    </div>
+  `;
+
+      showSection('profile');
+    }
+
+    // Render service cards for public profile
+    function renderPublicServices(expertId, waNumber) {
+      const services = getServices().filter(s => s.expertId === expertId);
+      if (services.length === 0) return '<p style="color:var(--text-light);font-size:0.9em;">Este experto aún no ha publicado servicios específicos.</p>';
+      return services.map(s => `
+        <div class="service-card">
+          <div class="service-card-info">
+            <h4>${s.name}</h4>
+            <span class="badge" style="margin-bottom:6px;">${s.category}</span>
+            <p>${s.description}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+            <div class="service-card-price">S/ ${s.price}</div>
+            <button class="btn btn-success" style="min-height:46px;padding:10px 18px;font-size:0.9em;" onclick="initiatePayment('${expertId}','${s.id}')">✅ Contratar</button>
+          </div>
+        </div>`).join('');
+    }
+
+    // ========== BOOKING MODAL ==========
+    function openModal(expertId) {
+      currentExpertId = expertId;
+      const experts = getExperts();
+      const e = experts.find(x => x.id === expertId);
+      if (e) {
+        document.getElementById('modal-expert-name').textContent = `Experto: ${e.name} — ${e.specialty} | ${e.city}`;
+      }
+      document.getElementById('booking-form').reset();
+      document.getElementById('modal-success').classList.remove('show');
+      document.getElementById('modal-error').classList.remove('show');
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('b-date').min = today;
+
+      document.getElementById('booking-modal').classList.add('open');
+      document.getElementById('b-name').focus();
+    }
+
+    function closeModal() {
+      document.getElementById('booking-modal').classList.remove('open');
+      currentExpertId = null;
+    }
+
+    document.getElementById('booking-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function submitBooking(event) {
+      event.preventDefault();
+      const name = document.getElementById('b-name').value.trim();
+      const email = document.getElementById('b-email').value.trim();
+      const date = document.getElementById('b-date').value;
+      const message = document.getElementById('b-message').value.trim();
+      const errEl = document.getElementById('modal-error');
+      const okEl = document.getElementById('modal-success');
+
+      errEl.classList.remove('show');
+      okEl.classList.remove('show');
+
+      if (!name || !email || !date) {
+        errEl.textContent = 'Por favor completa todos los campos obligatorios.';
+        errEl.classList.add('show');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = 'Por favor ingresa un correo válido.';
+        errEl.classList.add('show');
+        return;
+      }
+
+      const experts = getExperts();
+      const e = experts.find(x => x.id === currentExpertId);
+
+      const bookings = JSON.parse(localStorage.getItem('ap_bookings') || '[]');
+      const booking = {
+        id: 'b' + Date.now(),
+        expertId: currentExpertId,
+        expertName: e ? e.name : 'Experto',
+        expertSpecialty: e ? e.specialty : '',
+        userName: name,
+        userEmail: email,
+        date: date,
+        message: message,
+        status: 'Pendiente',
+        createdAt: new Date().toISOString()
+      };
+      bookings.push(booking);
+      localStorage.setItem('ap_bookings', JSON.stringify(bookings));
+
+      document.getElementById('booking-form').reset();
+      okEl.textContent = `¡Reserva confirmada! ${e ? e.name : 'El experto'} recibirá tu solicitud. Revisa "Mis Reservas" para hacer seguimiento.`;
+      okEl.classList.add('show');
+
+      setTimeout(() => closeModal(), 3500);
+    }
+
+    // ========== REGISTER ==========
+    let expertIdCounter = 0;
+
+    function submitRegister(event) {
+      event.preventDefault();
+      const name = document.getElementById('r-name').value.trim();
+      const age = parseInt(document.getElementById('r-age').value);
+      const city = document.getElementById('r-city').value.trim();
+      const specialty = document.getElementById('r-specialty').value;
+      const exp = parseInt(document.getElementById('r-exp').value);
+      const story = document.getElementById('r-story').value.trim();
+      const services = document.getElementById('r-services').value.trim();
+      const price = parseFloat(document.getElementById('r-price').value);
+      const whatsapp = document.getElementById('r-whatsapp').value.trim();
+      const photoUrl = document.getElementById('r-photo').value.trim();
+      const errEl = document.getElementById('register-error');
+
+      errEl.classList.remove('show');
+
+      if (!name || !city || !specialty || !story || !services || !whatsapp || isNaN(age) || isNaN(exp) || isNaN(price)) {
+        errEl.textContent = 'Por favor completa todos los campos obligatorios.';
+        errEl.classList.add('show');
+        return;
+      }
+
+      const experts = getExperts();
+      expertIdCounter++;
+      const newExpert = {
+        id: 'u' + Date.now() + expertIdCounter,
+        name, age, city, specialty, exp,
+        price, whatsapp, photoUrl, story, services,
+        rating: 0, reviews: 0,
+        tagline: specialty + ' · ' + city
+      };
+      experts.push(newExpert);
+      saveExperts(experts);
+
+      // Auto-login as the new expert
+      saveSession({ role: 'expert', userId: newExpert.id, name: newExpert.name });
+      applySessionUI();
+
+      document.getElementById('register-form-wrap').style.display = 'none';
+      document.getElementById('register-success').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => showSection('my-profile'), 2000);
+    }
+
+    function resetRegister() {
+      document.getElementById('register-form').reset();
+      document.getElementById('register-error').classList.remove('show');
+      document.getElementById('register-form-wrap').style.display = 'block';
+      document.getElementById('register-success').style.display = 'none';
+    }
+
+    // ========== BOOKINGS PAGE ==========
+    function renderBookings() {
+      const bookings = JSON.parse(localStorage.getItem('ap_bookings') || '[]');
+      const container = document.getElementById('bookings-list');
+
+      if (bookings.length === 0) {
+        container.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">📅</div>
+        <p>Aún no tienes reservas.<br>¡Encuentra un experto y agenda tu primera sesión!</p>
+        <button class="btn btn-primary" style="margin-top:20px;" onclick="showSection('explore')">Explorar Expertos</button>
+      </div>`;
+        return;
+      }
+
+      const sorted = [...bookings].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      container.innerHTML = sorted.map(b => {
+        const dateStr = b.date ? new Date(b.date + 'T12:00:00').toLocaleDateString('es-PE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Sin fecha';
+        const statusColor = b.status === 'Confirmado' ? 'badge-green' : '';
+        return `
+    <div class="card" style="margin-bottom:16px;">
+      <div class="booking-card">
+        <div class="booking-info">
+          <h3>👤 ${b.expertName}</h3>
+          <p>📌 ${b.expertSpecialty} &nbsp;|&nbsp; 📅 ${dateStr}</p>
+          <p>👤 Solicitado por: ${b.userName}</p>
+          ${b.message ? `<p style="font-style:italic;color:var(--text-light);font-size:0.9em;">"${b.message}"</p>` : ''}
+          <div style="margin-top:8px;"><span class="badge ${statusColor}">⏳ ${b.status}</span></div>
+        </div>
+        <button class="btn btn-danger" style="min-height:46px;padding:10px 18px;font-size:0.9em;" onclick="cancelBooking('${b.id}')">🗑️ Cancelar</button>
+      </div>
+    </div>`;
+      }).join('');
+    }
+
+    function cancelBooking(bookingId) {
+      if (!confirm('¿Estás seguro de que quieres cancelar esta reserva?')) return;
+      let bookings = JSON.parse(localStorage.getItem('ap_bookings') || '[]');
+      bookings = bookings.filter(b => b.id !== bookingId);
+      localStorage.setItem('ap_bookings', JSON.stringify(bookings));
+      renderBookings();
+    }
+
+    // ========== FONT SIZE ==========
+    const FONT_SIZES = { sm: '18px', md: '22px', lg: '28px' };
+
+    function setFont(size, save = true) {
+      document.documentElement.style.setProperty('--font-size', FONT_SIZES[size] || FONT_SIZES.sm);
+      document.querySelectorAll('.float-font button').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('font-' + size);
+      if (btn) btn.classList.add('active');
+      if (save) localStorage.setItem('ap_font', size);
+    }
+
+    // ========== SPEECH SYNTHESIS ==========
+    let speaking = false;
+
+    function getReadableText() {
+      const sectionEl = document.getElementById('section-' + currentSection);
+      if (!sectionEl) return '';
+
+      const cloned = sectionEl.cloneNode(true);
+      // Remove buttons and nav
+      cloned.querySelectorAll('button, .modal-overlay, .float-listen, .float-font, nav').forEach(el => el.remove());
+      return cloned.innerText.replace(/\s+/g, ' ').trim().slice(0, 2000);
+    }
+
+    function readAloud() {
+      if (!window.speechSynthesis) {
+        alert('Tu navegador no soporta la lectura en voz alta.');
+        return;
+      }
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+      const text = getReadableText();
+      if (!text) return;
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'es-PE';
+      utterance.rate = 0.88;
+      utterance.pitch = 1;
+
+      utterance.onend = () => { speaking = false; };
+      utterance.onerror = () => { speaking = false; };
+
+      speaking = true;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeech() {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      speaking = false;
+    }
+
+    // ========== KEYBOARD NAV BRAND ==========
+    document.querySelector('.nav-brand').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') showSection('home');
+    });
+    document.querySelectorAll('.auth-role-card').forEach(c => {
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') c.click(); });
+    });
+
+    // ========== AUTH — SESSION ==========
+    let currentSession = null; // { role, userId, name }
+
+    function getSession() {
+      const s = localStorage.getItem('ap_session');
+      return s ? JSON.parse(s) : null;
+    }
+    function saveSession(sess) {
+      localStorage.setItem('ap_session', JSON.stringify(sess));
+      currentSession = sess;
+    }
+    function clearSession() {
+      localStorage.removeItem('ap_session');
+      currentSession = null;
+    }
+
+    function applySessionUI() {
+      if (!currentSession) return;
+      // Show nav
+      document.getElementById('main-nav').style.display = '';
+      // User greeting
+      const infoEl = document.getElementById('nav-user-info');
+      const nameEl = document.getElementById('nav-user-name');
+      infoEl.style.display = 'flex';
+      nameEl.textContent = (currentSession.role === 'expert' ? '👴 ' : '🧑‍💼 ') + currentSession.name.split(' ')[0];
+      // Role-based nav visibility
+      document.querySelectorAll('.nav-expert-only').forEach(el => el.style.display = currentSession.role === 'expert' ? '' : 'none');
+      document.querySelectorAll('.nav-client-only').forEach(el => el.style.display = currentSession.role === 'client' ? '' : 'none');
+    }
+
+    function logout() {
+      clearSession();
+      document.getElementById('main-nav').style.display = 'none';
+      showSection('auth');
+    }
+
+    // ========== AUTH — EXPERT LOGIN (WhatsApp) ==========
+    function loginExpert(event) {
+      event.preventDefault();
+      const name = document.getElementById('le-name').value.trim();
+      const wa = document.getElementById('le-wa').value.trim().replace(/\s+/g, '');
+      const errEl = document.getElementById('le-error');
+      errEl.classList.remove('show');
+
+      if (!name || !wa) {
+        errEl.textContent = 'Por favor ingresa tu nombre y número de WhatsApp.';
+        errEl.classList.add('show'); return;
+      }
+
+      const experts = getExperts();
+      // Match by WhatsApp number (strip non-digits for comparison)
+      const match = experts.find(e =>
+        e.whatsapp.replace(/\D/g, '') === wa.replace(/\D/g, '') &&
+        e.name.toLowerCase().includes(name.toLowerCase().split(' ')[0])
+      );
+
+      if (match) {
+        saveSession({ role: 'expert', userId: match.id, name: match.name });
+        applySessionUI();
+        showSection('home');
+      } else if (experts.find(e => e.whatsapp.replace(/\D/g, '') === wa.replace(/\D/g, ''))) {
+        // WhatsApp found but name mismatch
+        errEl.textContent = 'El nombre no coincide con ese número de WhatsApp. Verifica cómo escribiste tu nombre.';
+        errEl.classList.add('show');
+      } else {
+        errEl.textContent = '¡No encontramos tu perfil! Asegúrate de haberte registrado primero, o regístrate ahora.';
+        errEl.classList.add('show');
+      }
+    }
+
+    // ========== AUTH — PIN NUMPAD ==========
+    const pinState = { lc: '', rc: '' };
+
+    function pinPress(prefix, digit) {
+      if (pinState[prefix].length >= 4) return;
+      pinState[prefix] += String(digit);
+      updatePinDisplay(prefix);
+    }
+    function pinDel(prefix) {
+      pinState[prefix] = pinState[prefix].slice(0, -1);
+      updatePinDisplay(prefix);
+    }
+    function updatePinDisplay(prefix) {
+      const len = pinState[prefix].length;
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(prefix + '-d' + i);
+        if (dot) dot.classList.toggle('filled', i < len);
+      }
+    }
+    function resetPin(prefix) {
+      pinState[prefix] = '';
+      updatePinDisplay(prefix);
+    }
+
+    // ========== AUTH — CLIENT LOGIN ==========
+    function loginClient() {
+      const email = document.getElementById('lc-email').value.trim().toLowerCase();
+      const pin = pinState['lc'];
+      const errEl = document.getElementById('lc-error');
+      errEl.classList.remove('show');
+
+      if (!email || pin.length < 4) {
+        errEl.textContent = 'Ingresa tu correo y los 4 dígitos de tu PIN.';
+        errEl.classList.add('show'); return;
+      }
+
+      const clients = JSON.parse(localStorage.getItem('ap_clients') || '[]');
+      const match = clients.find(c => c.email === email && c.pin === pin);
+
+      if (match) {
+        saveSession({ role: 'client', userId: match.id, name: match.name });
+        applySessionUI();
+        resetPin('lc');
+        showSection('home');
+      } else {
+        errEl.textContent = 'Correo o PIN incorrecto. Intenta de nuevo.';
+        errEl.classList.add('show');
+        resetPin('lc');
+      }
+    }
+
+    // ========== AUTH — CLIENT REGISTER ==========
+    function registerClient() {
+      const name = document.getElementById('rc-name').value.trim();
+      const email = document.getElementById('rc-email').value.trim().toLowerCase();
+      const pin = pinState['rc'];
+      const errEl = document.getElementById('rc-error');
+      errEl.classList.remove('show');
+
+      if (!name || !email || pin.length < 4) {
+        errEl.textContent = 'Completa todos los campos y elige un PIN de 4 dígitos.';
+        errEl.classList.add('show'); return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = 'Ingresa un correo válido.';
+        errEl.classList.add('show'); return;
+      }
+
+      const clients = JSON.parse(localStorage.getItem('ap_clients') || '[]');
+      if (clients.find(c => c.email === email)) {
+        errEl.textContent = 'Ya existe una cuenta con ese correo. Ve a Iniciar Sesión.';
+        errEl.classList.add('show'); return;
+      }
+
+      const newClient = { id: 'c' + Date.now(), name, email, pin };
+      clients.push(newClient);
+      localStorage.setItem('ap_clients', JSON.stringify(clients));
+
+      saveSession({ role: 'client', userId: newClient.id, name: newClient.name });
+      applySessionUI();
+      resetPin('rc');
+      document.getElementById('register-client-form') && document.getElementById('register-client-form').reset();
+      showSection('home');
+    }
+
+    // ========== SERVICES DATA ==========
+    const SEED_SERVICES = [
+      { id: 's1', expertId: 'e1', name: 'Tour Camino Inca', category: 'Turismo', description: 'Guía personalizada del Camino Inca de 4 días hasta Machu Picchu', price: 200 },
+      { id: 's2', expertId: 'e1', name: 'Diseño de ruta turística', category: 'Turismo', description: 'Itinerarios personalizados para agencias y turistas', price: 50 },
+      { id: 's3', expertId: 'e2', name: 'Clase de cocina criolla', category: 'Cocina', description: 'Aprende los secretos de la cocina limeña ancestral en casa', price: 40 },
+      { id: 's4', expertId: 'e2', name: 'Menú para restaurante', category: 'Cocina', description: 'Diseño de carta y recetas tradicionales para tu negocio', price: 80 },
+      { id: 's5', expertId: 'e3', name: 'Auditoría ISO 9001', category: 'Manufactura', description: 'Evaluación completa de tu proceso productivo y certificación', price: 80 },
+      { id: 's6', expertId: 'e4', name: 'Contratos comerciales', category: 'Legal', description: 'Redacción y revisión de contratos para MYPE', price: 100 },
+      { id: 's7', expertId: 'e4', name: 'Formalización de empresa', category: 'Legal', description: 'Todo el proceso de constitución y registro ante SUNAT', price: 120 },
+      { id: 's8', expertId: 'e5', name: 'Taller de tejido andino', category: 'Artesanía', description: 'Aprende técnicas tradicionales en 4 sesiones grupales', price: 30 },
+      { id: 's9', expertId: 'e6', name: 'Estrategia de ventas B2B', category: 'Negocios', description: 'Plan de ventas personalizado para tu empresa', price: 70 },
+      { id: 's10', expertId: 'e6', name: 'Capacitación equipo comercial', category: 'Negocios', description: 'Entrenamiento práctico para tu equipo de ventas', price: 90 },
+    ];
+
+    function getServices() { return JSON.parse(localStorage.getItem('ap_services') || '[]'); }
+    function saveServices(arr) { localStorage.setItem('ap_services', JSON.stringify(arr)); }
+    function getChats() { return JSON.parse(localStorage.getItem('ap_chats') || '[]'); }
+    function saveChats(arr) { localStorage.setItem('ap_chats', JSON.stringify(arr)); }
+
+    function applySessionUI() {
+      if (!currentSession) return;
+      document.getElementById('main-nav').style.display = '';
+      const infoEl = document.getElementById('nav-user-info');
+      const nameEl = document.getElementById('nav-user-name');
+      infoEl.style.display = 'flex';
+      nameEl.textContent = (currentSession.role === 'expert' ? '👴 ' : '🧑‍💼 ') + currentSession.name.split(' ')[0];
+      const isExpert = currentSession.role === 'expert';
+      document.querySelectorAll('.nav-expert-only').forEach(el => el.style.display = isExpert ? '' : 'none');
+      document.querySelectorAll('.nav-client-only').forEach(el => el.style.display = isExpert ? 'none' : '');
+      const navMyProfile = document.getElementById('nav-my-profile');
+      const navMySessions = document.getElementById('nav-my-sessions');
+      const navChat = document.getElementById('nav-chat');
+      if (navMyProfile) navMyProfile.style.display = isExpert ? '' : 'none';
+      if (navMySessions) navMySessions.style.display = isExpert ? '' : 'none';
+      if (navChat) navChat.style.display = isExpert ? 'none' : '';
+      // Hero buttons: expert sees "Mi Perfil", client sees "Busco Experto", guest sees both
+      const btnExpert = document.getElementById('home-btn-expert');
+      const btnClient = document.getElementById('home-btn-client');
+      if (btnExpert && btnClient) {
+        if (isExpert) {
+          btnExpert.textContent = '👴 Mi Perfil de Experto';
+          btnExpert.onclick = () => showSection('my-profile');
+          btnClient.style.display = 'none';
+        } else {
+          btnExpert.style.display = 'none';
+          btnClient.style.display = '';
+        }
+      }
+    }
+
+    // ========== MY PROFILE (Expert) ==========
+    function renderMyProfile() {
+      const experts = getExperts();
+      const me = experts.find(e => e.id === currentSession.userId);
+      if (!me) {
+        // Expert just registered via form – redirect to register
+        showSection('register'); return;
+      }
+      document.getElementById('mp-avatar').innerHTML = avatarHtml(me, 'lg');
+      document.getElementById('mp-name').textContent = me.name;
+      document.getElementById('mp-story').textContent = me.story || 'Sin historia todavía.';
+      document.getElementById('mp-meta').innerHTML = [
+        `<span class="badge">🎂 ${me.age} años</span>`,
+        `<span class="badge">📍 ${me.city}</span>`,
+        `<span class="badge">📌 ${me.specialty}</span>`,
+        `<span class="badge badge-green">🏅 ${me.exp} años exp.</span>`
+      ].join('');
+      renderMyServices();
+    }
+
+    function renderMyServices() {
+      const services = getServices().filter(s => s.expertId === currentSession.userId);
+      const container = document.getElementById('my-services-list');
+      if (services.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-light);font-size:0.92em;">Aún no has publicado servicios. ¡Agrega tu primer servicio!</p>';
+        return;
+      }
+      container.innerHTML = services.map(s => `
+        <div class="service-card">
+          <div class="service-card-info">
+            <h4>${s.name}</h4>
+            <span class="badge" style="margin-bottom:6px;">${s.category}</span>
+            <p>${s.description}</p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+            <div class="service-card-price">S/ ${s.price}</div>
+            <button class="btn btn-danger" style="min-height:40px;padding:8px 14px;font-size:0.85em;" onclick="deleteService('${s.id}')">🗑️ Eliminar</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function openAddServiceModal() {
+      document.getElementById('add-service-modal').classList.add('open');
+      document.getElementById('as-error').classList.remove('show');
+      document.getElementById('as-name').value = ''; document.getElementById('as-desc').value = '';
+      document.getElementById('as-price').value = ''; document.getElementById('as-category').value = '';
+    }
+    function closeAddServiceModal() { document.getElementById('add-service-modal').classList.remove('open'); }
+
+    function addService(event) {
+      event.preventDefault();
+      const name = document.getElementById('as-name').value.trim();
+      const category = document.getElementById('as-category').value;
+      const desc = document.getElementById('as-desc').value.trim();
+      const price = parseFloat(document.getElementById('as-price').value);
+      const errEl = document.getElementById('as-error');
+      errEl.classList.remove('show');
+      if (!name || !category || !desc || isNaN(price)) {
+        errEl.textContent = 'Completa todos los campos.'; errEl.classList.add('show'); return;
+      }
+      const services = getServices();
+      services.push({ id: 'svc' + Date.now(), expertId: currentSession.userId, name, category, description: desc, price });
+      saveServices(services);
+      closeAddServiceModal();
+      renderMyServices();
+    }
+
+    function deleteService(id) {
+      if (!confirm('¿Eliminar este servicio?')) return;
+      saveServices(getServices().filter(s => s.id !== id));
+      renderMyServices();
+    }
+
+    function openEditProfileModal() {
+      const me = getExperts().find(e => e.id === currentSession.userId);
+      if (!me) return;
+      document.getElementById('ep-name').value = me.name;
+      document.getElementById('ep-city').value = me.city;
+      document.getElementById('ep-age').value = me.age;
+      document.getElementById('ep-story').value = me.story || '';
+      document.getElementById('ep-error').classList.remove('show');
+      document.getElementById('ep-ok').classList.remove('show');
+      document.getElementById('edit-profile-modal').classList.add('open');
+    }
+
+    function saveEditProfile(event) {
+      event.preventDefault();
+      const name = document.getElementById('ep-name').value.trim();
+      const city = document.getElementById('ep-city').value.trim();
+      const age = parseInt(document.getElementById('ep-age').value);
+      const story = document.getElementById('ep-story').value.trim();
+      const errEl = document.getElementById('ep-error');
+      errEl.classList.remove('show');
+      if (!name || !city || isNaN(age)) { errEl.textContent = 'Completa nombre, ciudad y edad.'; errEl.classList.add('show'); return; }
+      const experts = getExperts();
+      const idx = experts.findIndex(e => e.id === currentSession.userId);
+      if (idx === -1) return;
+      experts[idx] = { ...experts[idx], name, city, age, story };
+      saveExperts(experts);
+      // Update session name
+      saveSession({ ...currentSession, name });
+      applySessionUI();
+      document.getElementById('ep-ok').textContent = '¡Guardado con éxito!'; document.getElementById('ep-ok').classList.add('show');
+      setTimeout(() => { document.getElementById('edit-profile-modal').classList.remove('open'); renderMyProfile(); }, 1200);
+    }
+
+    // ========== MY SESSIONS (Expert) ==========
+    function renderMySessions() {
+      const bookings = JSON.parse(localStorage.getItem('ap_bookings') || '[]');
+      const mine = bookings.filter(b => b.expertId === currentSession.userId);
+      const container = document.getElementById('my-sessions-list');
+      if (mine.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>Aún no tienes sesiones reservadas.</p></div>'; return;
+      }
+      container.innerHTML = mine.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).map(b => {
+        const dateStr = b.date ? new Date(b.date + 'T12:00:00').toLocaleDateString('es-PE', { weekday: 'long', month: 'long', day: 'numeric' }) : 'Sin fecha';
+        const chat = getChats().find(c => c.bookingId === b.id);
+        return `<div class="card session-card">
+          <div class="session-card-inner">
+            <div class="session-info">
+              <h3>🧑‍💼 ${b.clientName || b.userName}</h3>
+              <p>💼 ${b.serviceName || b.expertSpecialty}</p>
+              <p>📅 ${dateStr}</p>
+              <span class="badge ${b.status === 'Confirmado' ? 'badge-green' : ''}">⏳ ${b.status}</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${chat ? `<button class="btn btn-primary" style="min-height:44px;padding:10px 18px;font-size:0.9em;" onclick="goToExpertChat('${chat.id}')">💬 Chatear</button>` : ''}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function goToExpertChat(chatId) {
+      activeChatId = chatId;
+      showSection('chat');
+      // Small delay to let section render, then open thread
+      setTimeout(() => openChatThread(chatId), 80);
+    }
+
+    // ========== PAYMENT ==========
+    let pendingPayment = null; // { expertId, serviceId }
+    let lastCreatedChatId = null;
+
+    function initiatePayment(expertId, serviceId) {
+      if (!currentSession || currentSession.role !== 'client') {
+        alert('Debes iniciar sesión como Emprendedor para contratar un servicio.');
+        showSection('login-client'); return;
+      }
+      const svc = getServices().find(s => s.id === serviceId);
+      const expert = getExperts().find(e => e.id === expertId);
+      if (!svc || !expert) return;
+      pendingPayment = { expertId, serviceId };
+      // Reset modal state
+      document.getElementById('payment-form-wrap').style.display = '';
+      document.getElementById('payment-processing').style.display = 'none';
+      document.getElementById('payment-success').style.display = 'none';
+      document.getElementById('pay-service-name').textContent = svc.name;
+      document.getElementById('pay-expert-name').textContent = expert.name;
+      document.getElementById('pay-total').textContent = svc.price;
+      document.getElementById('pay-btn-total').textContent = svc.price;
+      document.getElementById('pay-card').value = '';
+      document.getElementById('pay-exp').value = '';
+      document.getElementById('pay-cvv').value = '';
+      document.getElementById('pay-name').value = currentSession.name;
+      document.getElementById('pay-error').classList.remove('show');
+      document.getElementById('payment-modal').classList.add('open');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.remove('open');
+      if (lastCreatedChatId) { showSection('bookings'); lastCreatedChatId = null; }
+    }
+
+    function goToChat() {
+      document.getElementById('payment-modal').classList.remove('open');
+      showSection('chat');
+    }
+
+    function formatCard(el) {
+      let v = el.value.replace(/\D/g, '').slice(0, 16);
+      el.value = v.replace(/(.{4})/g, '$1 ').trim();
+    }
+    function formatExpiry(el) {
+      let v = el.value.replace(/\D/g, '');
+      if (v.length >= 2) v = v.slice(0, 2) + '/' + v.slice(2, 4);
+      el.value = v;
+    }
+
+    function processPayment() {
+      const card = document.getElementById('pay-card').value.replace(/\s/g, '');
+      const exp = document.getElementById('pay-exp').value;
+      const cvv = document.getElementById('pay-cvv').value;
+      const name = document.getElementById('pay-name').value.trim();
+      const errEl = document.getElementById('pay-error');
+      errEl.classList.remove('show');
+      if (card.length < 16 || exp.length < 5 || cvv.length < 3 || !name) {
+        errEl.textContent = 'Por favor completa todos los datos de pago.'; errEl.classList.add('show'); return;
+      }
+      // Show processing
+      document.getElementById('payment-form-wrap').style.display = 'none';
+      document.getElementById('payment-processing').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('payment-processing').style.display = 'none';
+        document.getElementById('payment-success').style.display = 'block';
+        // Create booking + chat
+        if (pendingPayment) {
+          const svc = getServices().find(s => s.id === pendingPayment.serviceId);
+          const expert = getExperts().find(e => e.id === pendingPayment.expertId);
+          const bookingId = 'b' + Date.now();
+          const bookings = JSON.parse(localStorage.getItem('ap_bookings') || '[]');
+          bookings.push({
+            id: bookingId, expertId: pendingPayment.expertId, expertName: expert ? expert.name : '',
+            expertSpecialty: svc ? svc.category : '',
+            serviceId: pendingPayment.serviceId, serviceName: svc ? svc.name : '',
+            clientId: currentSession.userId, clientName: currentSession.name,
+            userName: currentSession.name, userEmail: '',
+            date: new Date(Date.now() + 3 * 24 * 3600 * 1000).toISOString().split('T')[0],
+            status: 'Confirmado', paymentStatus: 'paid', createdAt: new Date().toISOString()
+          });
+          localStorage.setItem('ap_bookings', JSON.stringify(bookings));
+          // Create chat thread
+          const chats = getChats();
+          const chatId = 'ch' + Date.now();
+          chats.push({
+            id: chatId, bookingId,
+            expertId: pendingPayment.expertId, expertName: expert ? expert.name : '',
+            clientId: currentSession.userId, clientName: currentSession.name,
+            serviceName: svc ? svc.name : '',
+            messages: [{ from: 'system', text: `¡Reserva confirmada! ${currentSession.name} ha contratado "${svc ? svc.name : 'servicio'}". Puedes comenzar la conversación.`, time: new Date().toISOString() }]
+          });
+          saveChats(chats);
+          lastCreatedChatId = chatId;
+          pendingPayment = null;
+        }
+      }, 2200);
+    }
+
+    // ========== CHAT ==========
+    let activeChatId = null;
+
+    function renderChatSidebar() {
+      const chats = getChats();
+      const mine = chats.filter(c => currentSession.role === 'expert' ? c.expertId === currentSession.userId : c.clientId === currentSession.userId);
+      const sidebar = document.getElementById('chat-sidebar');
+      if (mine.length === 0) {
+        sidebar.innerHTML = '<div style="padding:20px;color:var(--text-light);font-size:0.9em;text-align:center;">No tienes conversaciones todavía.</div>'; return;
+      }
+      sidebar.innerHTML = mine.map(c => {
+        const otherName = currentSession.role === 'expert' ? c.clientName : c.expertName;
+        const last = c.messages.length ? c.messages[c.messages.length - 1].text : 'Sin mensajes';
+        return `<div class="chat-thread-item${activeChatId === c.id ? ' active' : ''}" onclick="openChatThread('${c.id}')">
+          <h4>${otherName}</h4>
+          <p>💼 ${c.serviceName}</p>
+          <p>${last.slice(0, 50)}${last.length > 50 ? '...' : ''}</p>
+        </div>`;
+      }).join('');
+    }
+
+    function openChatThread(chatId) {
+      activeChatId = chatId;
+      const chat = getChats().find(c => c.id === chatId);
+      if (!chat) return;
+      renderChatSidebar();
+      const otherName = currentSession.role === 'expert' ? chat.clientName : chat.expertName;
+      const main = document.getElementById('chat-main');
+      main.innerHTML = `
+        <div class="chat-header">
+          <h4>💬 ${otherName}</h4>
+          <p>💼 ${chat.serviceName}</p>
+        </div>
+        <div class="chat-messages-area" id="chat-messages-area"></div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-msg-input" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter')sendMessage()" />
+          <button class="btn btn-primary" style="min-height:48px;padding:10px 20px;" onclick="sendMessage()">Enviar →</button>
+        </div>`;
+      renderMessages(chat);
+    }
+
+    function renderMessages(chat) {
+      const area = document.getElementById('chat-messages-area');
+      if (!area) return;
+      area.innerHTML = chat.messages.map(m => {
+        if (m.from === 'system') return `<div style="text-align:center;color:var(--text-light);font-size:0.82em;padding:6px 0;">${m.text}</div>`;
+        const isMe = (currentSession.role === 'expert' && m.from === 'expert') || (currentSession.role === 'client' && m.from === 'client');
+        const t = m.time ? new Date(m.time).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' }) : '';
+        return `<div class="bubble ${isMe ? 'bubble-mine' : 'bubble-theirs'}">${m.text}<div class="bubble-time">${t}</div></div>`;
+      }).join('');
+      area.scrollTop = area.scrollHeight;
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chat-msg-input');
+      if (!input || !activeChatId) return;
+      const text = input.value.trim();
+      if (!text) return;
+      const chats = getChats();
+      const chat = chats.find(c => c.id === activeChatId);
+      if (!chat) return;
+      chat.messages.push({ from: currentSession.role, text, time: new Date().toISOString() });
+      saveChats(chats);
+      input.value = '';
+      renderMessages(chat);
+      renderChatSidebar();
+    }
+
+    // ========== showSection UPDATES ==========
+    const _origShowSection = showSection;
+    showSection = function (name) {
+      _origShowSection(name);
+      if (name === 'my-profile') renderMyProfile();
+      if (name === 'my-sessions') renderMySessions();
+      if (name === 'chat') { renderChatSidebar(); }
+    };
+
+    // ========== START ==========
+    init();
+
+  </script>
+</body>
+
+</html>
